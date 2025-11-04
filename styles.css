@@ -1,0 +1,122 @@
+/* styles.css - Carta romántica vintage */
+:root{
+  --paper:#f5efe2;
+  --ink:#111;
+  --accent-red:#b30000;
+  --accent-green:#0a7a3f;
+  --accent-black:#111;
+  --paper-edge: 18px;
+  --max-width:900px;
+  --glass: rgba(255,255,255,0.6);
+}
+
+*{box-sizing:border-box}
+body{
+  background: linear-gradient(180deg,#f0e9df 0%, #e8e3d4 50%, #efe7dd 100%);
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:var(--ink);
+  padding:40px 20px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  min-height:100vh;
+}
+
+.paper{
+  background:var(--paper);
+  max-width:var(--max-width);
+  width:100%;
+  border-radius:10px;
+  padding:32px;
+  box-shadow: 0 20px 60px rgba(20,20,20,0.25), inset 0 1px 0 rgba(255,255,255,0.6);
+  border: 1px solid rgba(0,0,0,0.06);
+  position:relative;
+  overflow:hidden;
+  background-image: linear-gradient(transparent 0%, rgba(0,0,0,0.02) 100%);
+}
+
+/* header */
+.head{text-align:center;margin-bottom:18px}
+.head h1{
+  font-family: 'Playfair Display', serif;
+  font-size:34px;
+  margin:0;
+  color:var(--accent-red);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+}
+.subtitle{margin-top:6px;color:#333;font-weight:600;}
+
+/* hero photo */
+.hero{display:flex;justify-content:center;margin:8px 0 20px}
+.photo.big{width:100%;max-width:680px;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.2);border:6px solid rgba(255,255,255,0.35)}
+
+/* letter */
+.letter{
+  padding:22px;
+  background:linear-gradient(180deg, rgba(255,255,255,0.2), rgba(0,0,0,0.02));
+  border-radius:8px;
+  margin-bottom:18px;
+  transition:transform .6s ease, opacity .6s ease;
+}
+.opening{font-family:'Playfair Display',serif;font-size:20px;color:var(--accent-black);margin:0 0 8px}
+.letter p{line-height:1.6;margin:10px 0;color:#222}
+.letter .italic{font-style:italic;color:#333;background:linear-gradient(90deg, rgba(10,122,63,0.06), rgba(179,0,0,0.03));padding:8px;border-radius:6px}
+.cheeky{color:#5a5a5a}
+
+/* controls */
+.controls{display:flex;justify-content:center;margin-top:12px}
+.btn{
+  background:var(--accent-red);
+  color:white;
+  border:none;padding:10px 16px;border-radius:999px;
+  cursor:pointer;font-weight:700;letter-spacing:0.2px;
+  box-shadow: 0 6px 18px rgba(179,0,0,0.18);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-3px);box-shadow: 0 12px 24px rgba(179,0,0,0.22)}
+.btn.small{padding:8px 12px;border-radius:8px;font-size:14px}
+
+/* gallery */
+.gallery{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap;justify-content:center}
+.gallery .photo{width:calc(50% - 12px);max-width:420px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,0.15)}
+
+/* footer */
+.foot{text-align:center;margin-top:6px;font-size:15px;color:#333}
+.sign{font-family:'Playfair Display',serif;font-size:20px;color:var(--accent-green);font-weight:700;margin-top:6px}
+
+/* overlay surprise */
+.overlay{
+  position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  backdrop-filter: blur(4px);background:rgba(0,0,0,0.25);z-index:999;opacity:0;pointer-events:none;transition:opacity .35s ease;
+}
+.overlay.show{opacity:1;pointer-events:auto}
+.heart{
+  font-size:100px;animation:beat 1s infinite linear;color:var(--accent-red);
+  text-shadow: 0 8px 30px rgba(179,0,0,0.3);
+}
+@keyframes beat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.15)}
+  50%{transform:scale(1)}
+  75%{transform:scale(1.12)}
+  100%{transform:scale(1)}
+}
+.surprise{color:white;font-size:24px;text-align:center;margin-top:12px}
+
+/* sparkles (CSS) */
+.sparkle{
+  position:absolute;width:8px;height:8px;border-radius:50%;background:linear-gradient(180deg,#fff,#ffd700);
+  box-shadow:0 0 8px rgba(255,215,0,0.9);
+  animation:float 4s linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0) scale(1);opacity:1}
+  100%{transform:translateY(-120px) scale(0.6);opacity:0}
+}
+
+/* responsive */
+@media(max-width:700px){
+  .gallery .photo{width:100%}
+  .photo.big{max-width:100%}
+  body{padding:20px}
+}
